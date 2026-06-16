@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Cruce del Cañón - Fundación Social SALUD HOY</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Config para Colores Corporativos -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            salud: {
+              main: '#007991',     // Teal oscuro institucional
+              light: '#59bfe3',    // Celeste claro institucional
+              heart: '#a81116',    // Rojo corazón institucional
+              bg: '#f8fafc',       // Fondo principal claro
+              surface: '#ffffff',  // Superficie tarjetas/paneles
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+    }
+    .comic-font {
+      font-family: 'Comic Neue', cursive;
+    }
+    /* Scrollbar estilizada modo claro */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+      border: 2px solid #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #007991; /* Color principal */
+    }
+    /* Animación flotante de nubes */
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(15px) translateY(-5px); }
+    }
+    .floating-cloud {
+      animation: floatCloud 8s ease-in-out infinite;
+    }
+    /* Estilos de transición del simulador */
+    #sim-runner {
+      transition: all 0.1s ease-out;
+    }
+  </style>
+</head>
+<body class="selection:bg-salud-light/30 selection:text-salud-main overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- Header / Navegación (Fondo Blanco) -->
+  <header class="border-b border-slate-200 bg-white/95 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <!-- Logo Corporativo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="https://i.postimg.cc/63mB8RSG/HORIZONTAL-COLOR.png" onerror="this.src='https://placehold.co/200x50/ffffff/007991?text=SALUD+HOY'" alt="Fundación Social SALUD HOY Logo" class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+      </a>
+      
+      <nav class="hidden md:flex gap-6 text-sm font-semibold text-slate-600">
+        <a href="#galeria" class="hover:text-salud-main px-2 py-1 rounded-lg hover:bg-slate-50 transition">Galería Ilustrada</a>
+        <a href="#folleto" class="hover:text-salud-main px-2 py-1 rounded-lg hover:bg-slate-50 transition">El Lector</a>
+        <a href="#simulador" class="hover:text-salud-main px-2 py-1 rounded-lg hover:bg-slate-50 transition">El Simulador</a>
+        <a href="#decision" class="text-salud-heart hover:text-red-700 px-2 py-1 rounded-lg hover:bg-red-50 transition">Mi Decisión</a>
+      </nav>
+      <!-- Menu Móvil Simplificado -->
+      <div class="md:hidden flex gap-2 text-xs font-bold text-salud-main">
+        <a href="#folleto" class="bg-salud-light/10 px-3 py-2 rounded-lg">Folleto</a>
+        <a href="#simulador" class="bg-salud-light/10 px-3 py-2 rounded-lg">Simulador</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    
+    <!-- Hero / Presentación con Portada Integrada -->
+    <section class="relative py-12 lg:py-20 px-4 max-w-6xl mx-auto overflow-hidden">
+      <!-- Efecto de resplandor de fondo -->
+      <div class="absolute top-1/4 left-1/3 w-96 h-96 bg-salud-light/20 blur-[120px] rounded-full pointer-events-none"></div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Panel Izquierdo: Textos y CTAs -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-salud-main text-[11px] font-bold tracking-wider uppercase mb-6 inline-block shadow-sm">
+            <i class="fa-solid fa-book-open-reader mr-1"></i> Folleto Interactivo
+          </span>
+          <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-800 mb-6 leading-tight tracking-tight comic-font">
+            ¿Cómo lograremos <span class="text-transparent bg-clip-text bg-gradient-to-r from-salud-main to-salud-light">cruzar</span> el abismo?
+          </h2>
+          <p class="text-slate-600 mb-8 text-sm md:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+            La Biblia nos habla de una realidad profunda: existe una distancia entre el corazón humano y el diseño original de Dios.
+          </p>
+          
+          <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+            <a href="#folleto" class="bg-salud-main hover:bg-salud-main/90 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-salud-main/20 transition-all transform hover:-translate-y-0.5 flex items-center gap-2 text-sm">
+              <i class="fa-solid fa-book"></i> Leer el Folleto
+            </a>
+            <a href="#simulador" class="bg-white hover:bg-slate-50 text-slate-700 font-semibold px-6 py-3.5 rounded-2xl transition-all border-2 border-slate-200 flex items-center gap-2 text-sm shadow-sm hover:border-salud-light">
+              <i class="fa-solid fa-gamepad text-salud-main"></i> Ir al Simulador
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel Derecho: Imagen de Portada Estilizada -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[340px] aspect-[3/4] rounded-3xl overflow-hidden border-8 border-white bg-white shadow-[0_20px_50px_rgba(0,0,0,0.1)] transform lg:rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500 group ring-1 ring-slate-900/5">
+            <!-- Efecto de brillo al pasar el cursor -->
+            <div class="absolute inset-0 bg-gradient-to-t from-salud-main/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none"></div>
+            
+            <img src="https://i.postimg.cc/d1RYnrk4/1781544717633.png" onerror="this.src='https://placehold.co/340x450/e2e8f0/475569?text=Portada'" alt="Portada Oficial del Folleto" class="w-full h-full object-cover">
+            
+            <!-- Etiqueta de la Portada corporativa -->
+            <div class="absolute top-4 right-4 bg-salud-main text-white font-extrabold px-3 py-1 rounded-full text-[10px] tracking-wider uppercase shadow-lg border border-white/20 z-20">
+              Portada Oficial
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section id="galeria" class="py-16 max-w-6xl mx-auto px-4 scroll-mt-20 border-t border-slate-200">
+      <div class="text-center mb-10">
+        <span class="text-salud-main text-xs font-bold tracking-widest uppercase bg-salud-light/10 px-3 py-1 rounded-full">Galería del Folleto</span>
+        <h3 class="text-2xl md:text-3xl font-extrabold text-slate-800 mt-4 comic-font">La Historia en Ilustraciones</h3>
+        <p class="text-slate-500 text-xs sm:text-sm mt-2">Haz clic en cualquier página para cargarla en el lector interactivo de abajo.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <!-- Portada -->
+        <div onclick="selectSlide(0)" class="bg-white border border-slate-200 hover:border-salud-light rounded-2xl p-2 cursor-pointer transition-all duration-300 group hover:-translate-y-1 shadow-sm hover:shadow-md">
+          <div class="aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-slate-100 relative">
+            <img src="https://i.postimg.cc/d1RYnrk4/1781544717633.png" onerror="this.src='https://placehold.co/340x450/e2e8f0/475569?text=Portada'" alt="Portada" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <span class="absolute bottom-2 right-2 bg-white/90 text-[9px] font-bold text-salud-main px-1.5 py-0.5 rounded border border-slate-200 shadow-sm">Pág. 1</span>
+          </div>
+          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center group-hover:text-salud-main transition">Portada</p>
+        </div>
+
+        <!-- Buenas Obras -->
+        <div onclick="selectSlide(1)" class="bg-white border border-slate-200 hover:border-salud-light rounded-2xl p-2 cursor-pointer transition-all duration-300 group hover:-translate-y-1 shadow-sm hover:shadow-md">
+          <div class="aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-slate-100 relative">
+            <img src="https://i.postimg.cc/MT0StVMm/1781544732102.png" onerror="this.src='https://placehold.co/340x450/e2e8f0/475569?text=Obras'" alt="Buenas Obras" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <span class="absolute bottom-2 right-2 bg-white/90 text-[9px] font-bold text-salud-main px-1.5 py-0.5 rounded border border-slate-200 shadow-sm">Pág. 2</span>
+          </div>
+          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center group-hover:text-salud-main transition">Buenas Obras</p>
+        </div>
+
+        <!-- Moralidad y Psicología -->
+        <div onclick="selectSlide(2)" class="bg-white border border-slate-200 hover:border-salud-light rounded-2xl p-2 cursor-pointer transition-all duration-300 group hover:-translate-y-1 shadow-sm hover:shadow-md">
+          <div class="aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-slate-100 relative">
+            <img src="https://i.postimg.cc/505VpLYp/1781544748291.png" onerror="this.src='https://placehold.co/340x450/e2e8f0/475569?text=Moral'" alt="Moral y Educación" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <span class="absolute bottom-2 right-2 bg-white/90 text-[9px] font-bold text-salud-main px-1.5 py-0.5 rounded border border-slate-200 shadow-sm">Pág. 3</span>
+          </div>
+          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center group-hover:text-salud-main transition">Moral y Mente</p>
+        </div>
+
+        <!-- Religión -->
+        <div onclick="selectSlide(3)" class="bg-white border border-slate-200 hover:border-salud-light rounded-2xl p-2 cursor-pointer transition-all duration-300 group hover:-translate-y-1 shadow-sm hover:shadow-md">
+          <div class="aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-slate-100 relative">
+            <img src="https://i.postimg.cc/zBwrpKbj/1781544764130.png" onerror="this.src='https://placehold.co/340x450/e2e8f0/475569?text=Religion'" alt="Religión" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <span class="absolute bottom-2 right-2 bg-white/90 text-[9px] font-bold text-salud-main px-1.5 py-0.5 rounded border border-slate-200 shadow-sm">Pág. 4</span>
+          </div>
+          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center group-hover:text-salud-main transition">Religión</p>
+        </div>
+
+        <!-- Jesucristo el puente -->
+        <div onclick="selectSlide(4)" class="bg-white border border-slate-200 hover:border-salud-light rounded-2xl p-2 cursor-pointer transition-all duration-300 group hover:-translate-y-1 shadow-sm hover:shadow-md">
+          <div class="aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-slate-100 relative">
+            <img src="https://i.postimg.cc/26dDThb9/1781544785748.png" onerror="this.src='https://placehold.co/340x450/e2e8f0/475569?text=Puente'" alt="Puente Jesucristo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <span class="absolute bottom-2 right-2 bg-white/90 text-[9px] font-bold text-salud-main px-1.5 py-0.5 rounded border border-slate-200 shadow-sm">Pág. 5</span>
+          </div>
+          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center group-hover:text-salud-main transition">El Puente</p>
+        </div>
+
+        <!-- Oración -->
+        <div onclick="selectSlide(5)" class="bg-white border border-slate-200 hover:border-salud-light rounded-2xl p-2 cursor-pointer transition-all duration-300 group hover:-translate-y-1 shadow-sm hover:shadow-md">
+          <div class="aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-slate-100 relative">
+            <img src="https://i.postimg.cc/505VpLYk/1781544802723.png" onerror="this.src='https://placehold.co/340x450/e2e8f0/475569?text=Oracion'" alt="Oración" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <span class="absolute bottom-2 right-2 bg-white/90 text-[9px] font-bold text-salud-main px-1.5 py-0.5 rounded border border-slate-200 shadow-sm">Pág. 6</span>
+          </div>
+          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center group-hover:text-salud-main transition">La Oración</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Booklet Slider (Sección 1) -->
+    <section id="folleto" class="py-16 bg-slate-100 border-y border-slate-200 scroll-mt-20 relative">
+      <!-- Decoración de fondo suave -->
+      <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px;"></div>
+      
+      <div class="max-w-5xl mx-auto px-4 relative z-10">
+        
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h3 class="text-2xl md:text-3xl font-bold text-slate-800 comic-font">Lector del Folleto Digital</h3>
+            <p class="text-slate-500 text-xs mt-1 font-medium">Navega por las páginas del folleto usando los controles o las flechas de tu teclado.</p>
+          </div>
+          <!-- Controles de Audio/Voz -->
+          <div class="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
+            <button onclick="readAloud()" class="bg-slate-50 hover:bg-salud-light/10 text-salud-main p-2.5 rounded-lg transition-all text-xs flex items-center gap-2 font-bold" title="Escuchar narración en voz alta">
+              <i class="fa-solid fa-volume-high"></i>
+              <span>Narración IA</span>
+            </button>
+            <button onclick="stopReading()" class="text-slate-400 hover:text-salud-heart p-2.5 transition-all text-xs" title="Detener voz">
+              <i class="fa-solid fa-circle-stop text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Book Slider Card (Modo Claro) -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-4 md:p-8 shadow-xl relative">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center">
+            
+            <!-- Left: Pixar Image Container (5 cols) -->
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-[340px] aspect-[3/4] rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-md group">
+                <img id="book-img" src="1001609961_2.png" onerror="this.src='https://placehold.co/400x600/e2e8f0/475569?text=Ilustración'" alt="Página del Folleto" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <!-- Page counter ribbon -->
+                <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-salud-main font-black px-3 py-1 rounded-full text-xs border border-slate-200 shadow-sm">
+                  PÁG. <span id="page-num-badge">1</span> / 6
+                </div>
+                <!-- Zoom action hint -->
+                <div class="absolute inset-0 bg-salud-main/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[1px]">
+                  <button onclick="openZoomModal()" class="bg-white text-salud-main p-4 rounded-full hover:scale-110 transition shadow-lg border border-slate-100">
+                    <i class="fa-solid fa-magnifying-glass-plus text-xl"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Content & Scripture (7 cols) -->
+            <div class="md:col-span-7 flex flex-col justify-between h-full min-h-[340px] py-2">
+              <div>
+                <span id="book-subtitle" class="text-[10px] font-black text-salud-light tracking-widest uppercase bg-salud-light/10 px-2 py-1 rounded">PORTADA</span>
+                <h4 id="book-title" class="text-2xl md:text-3xl font-extrabold text-slate-800 mt-3 mb-4 leading-tight comic-font">El Cruce del Cañón</h4>
+                
+                <p id="book-desc" class="text-slate-600 text-sm md:text-base leading-relaxed mb-6 font-medium">
+                  ¿Cómo lograremos cruzar? Nos encontramos ante un abismo insalvable que nos separa del Paraíso de Dios. Todos queremos llegar allí, pero nuestras fuerzas físicas y humanas no bastan para cruzar un abismo infinito."
+                </p>
+              </div>
+
+              <!-- Bible Verse Container -->
+              <div id="verse-card-container" class="hidden bg-salud-main/5 p-4 rounded-2xl border border-salud-light/20 mb-6 transition-all shadow-inner">
+                <div class="flex gap-3">
+                  <div class="text-salud-heart mt-1 text-lg"><i class="fa-solid fa-book-bible"></i></div>
+                  <div>
+                    <h5 class="text-[10px] font-bold text-salud-main uppercase tracking-widest mb-1">La Biblia Dice:</h5>
+                    <p id="book-verse" class="text-slate-700 text-sm italic font-semibold leading-relaxed">
+                      "Por cuanto todos pecaron, y no alcanzan la gloria de Dios" (Romanos 3:23)
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Navigation Controls -->
+              <div class="flex items-center justify-between border-t border-slate-100 pt-6 mt-4">
+                <button onclick="prevSlide()" class="bg-white hover:bg-slate-50 text-slate-500 hover:text-salud-main px-4 py-2.5 rounded-xl border border-slate-200 transition flex items-center gap-2 text-xs font-bold shadow-sm">
+                  <i class="fa-solid fa-arrow-left"></i> Anterior
+                </button>
+                <!-- Dot navigation Indicators -->
+                <div class="flex gap-2" id="dots-container">
+                  <!-- Generated dynamically -->
+                </div>
+                <button onclick="nextSlide()" class="bg-salud-main hover:bg-salud-main/90 text-white px-5 py-2.5 rounded-xl transition flex items-center gap-2 text-xs font-bold shadow-md shadow-salud-main/20">
+                  Siguiente <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Interactive Physical Simulator (Sección 2) -->
+    <section id="simulador" class="py-20 max-w-5xl mx-auto px-4 scroll-mt-20">
+      
+      <div class="text-center mb-12">
+        <span class="px-3 py-1 rounded-full bg-salud-light/10 border border-salud-light/30 text-salud-main text-[10px] font-bold tracking-widest uppercase">
+          Simulador de Física 2D
+        </span>
+        <h3 class="text-3xl md:text-4xl font-extrabold text-slate-800 mt-4 comic-font">Prueba el Salto por ti Mismo</h3>
+        <p class="text-slate-500 max-w-xl mx-auto mt-3 text-sm font-medium">
+          Activa cada una de las opciones terrenales para ver si la fuerza humana del protagonista es suficiente para alcanzar la otra orilla del abismo.
+        </p>
+      </div>
+
+      <!-- Simulator Arena Box (Claro) -->
+      <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-8 shadow-xl relative">
+        
+        <!-- Mute Audio Button -->
+        <button onclick="toggleMute()" id="mute-simulator-btn" class="absolute top-6 right-6 bg-slate-50 hover:bg-slate-100 text-slate-500 p-2.5 rounded-xl transition-all z-20 flex items-center gap-2 text-xs border border-slate-200 font-semibold shadow-sm">
+          <i class="fa-solid fa-volume-high text-salud-main" id="mute-sim-icon"></i>
+          <span id="mute-sim-text" class="hidden sm:inline">Efectos: Sí</span>
+        </button>
+
+        <!-- Dynamic Simulator Frame -->
+        <div id="simulator-frame" class="h-64 sm:h-80 md:h-96 w-full bg-gradient-to-b from-sky-300 via-sky-200 to-sky-100 rounded-2xl relative border border-slate-300 overflow-hidden mb-8 shadow-inner">
+          
+          <!-- Animated clouds background (Light mode) -->
+          <div class="absolute top-8 left-1/4 w-16 h-6 bg-white/60 rounded-full blur-[1px] floating-cloud shadow-sm"></div>
+          <div class="absolute top-16 right-1/4 w-28 h-8 bg-white/70 rounded-full blur-[1px] floating-cloud shadow-sm" style="animation-delay: -3s;"></div>
+
+          <!-- Left Cliff (El Hombre) -->
+          <div class="absolute left-0 bottom-0 w-[28%] h-[55%] rounded-tr-2xl bg-gradient-to-b from-green-500 via-emerald-700 to-emerald-900 flex flex-col justify-between p-3 border-r-4 border-emerald-800 shadow-2xl">
+            <span class="bg-white/90 text-emerald-800 text-[9px] font-black px-2 py-1 rounded shadow-sm uppercase self-start border border-emerald-200">
+              El Hombre
+            </span>
+            <div class="flex justify-end pr-1 opacity-80">
+              <svg class="w-10 h-10 text-emerald-950" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 5.5A3.5 3.5 0 1 1 12 12a3.5 3.5 0 0 1 0-7.5ZM5 20c0-3.87 3.13-7 7-7s7 3.13 7 7H5Z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Cliff (Paraíso / Dios) -->
+          <div class="absolute right-0 bottom-0 w-[28%] h-[55%] rounded-tl-2xl bg-gradient-to-b from-yellow-400 via-green-600 to-green-800 flex flex-col justify-between p-3 border-l-4 border-green-700 shadow-2xl">
+            <span class="bg-white/90 text-yellow-600 text-[9px] font-black px-2 py-1 rounded shadow-sm uppercase self-end flex items-center gap-1 border border-yellow-200">
+              <i class="fa-solid fa-sun text-yellow-500 animate-spin" style="animation-duration: 20s"></i> Dios
+            </span>
+            <div class="text-center bg-white/90 py-1.5 px-2 rounded-lg border border-yellow-300 shadow-md">
+              <span class="text-[10px] sm:text-xs font-black text-amber-500 comic-font tracking-widest">EL PARAÍSO</span>
+            </div>
+          </div>
+
+          <!-- Canyon Center Label -->
+          <div class="absolute bottom-8 left-[30%] right-[30%] text-center">
+            <p class="text-[9px] sm:text-xs font-black text-salud-heart tracking-widest uppercase comic-font bg-white/50 px-2 py-1 rounded backdrop-blur-sm inline-block shadow-sm">EL ABISMO DEL PECADO</p>
+          </div>
+
+          <!-- Dynamic Character (Avatar) -->
+          <div id="sim-runner" class="absolute left-[20%] bottom-[55%] w-8 h-8 z-10" style="transform: translate(0, 0);">
+            <!-- Custom stylized SVG representing the cute Pixar protagonist -->
+            <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]">
+              <!-- Head / Face -->
+              <circle cx="32" cy="18" r="10" fill="#fed7aa"/>
+              <!-- Hair (Blonde matching first panel hero) -->
+              <path d="M22 18c0-7 6-12 11-12s10 4 10 7c-2-2-6-1-8 1-1 2-2 4-5 4s-8 0-8 0Z" fill="#fbbf24"/>
+              <!-- Shirt (Teal Corporativo) -->
+              <path d="M20 28c-4 0-6 4-6 6v10h36V34c0-2-2-6-6-6H20Z" fill="#007991" id="sim-shirt"/>
+              <!-- Happy Smile -->
+              <path d="M28 22 Q32 25 36 22" stroke="#000" stroke-width="1.5" fill="none"/>
+              <!-- Eyes -->
+              <circle cx="28" cy="16" r="1.5" fill="#000"/>
+              <circle cx="36" cy="16" r="1.5" fill="#000"/>
+              <!-- Shoes -->
+              <rect x="23" y="44" width="6" height="6" rx="2" fill="#1e293b"/>
+              <rect x="35" y="44" width="6" height="6" rx="2" fill="#1e293b"/>
+            </svg>
+          </div>
+
+          <!-- Cross Bridge (Revealed dynamically expanding from left to right) -->
+          <div id="sim-bridge" class="absolute left-[28%] right-[28%] bottom-[40%] h-12 opacity-0 origin-left transition-all duration-1000 z-0 flex items-center justify-center" style="transform: scaleX(0);">
+            <div class="relative w-full h-8 bg-gradient-to-r from-salud-light via-white to-salud-light rounded-lg shadow-[0_0_40px_rgba(89,191,227,0.8)] border-2 border-white flex items-center justify-center font-black text-salud-main text-[10px] sm:text-xs tracking-widest comic-font">
+              JESUCRISTO
+              <!-- Glowing vertical cross pillar behind -->
+              <div class="absolute -top-6 w-5 h-20 bg-gradient-to-b from-white via-salud-light to-salud-main rounded shadow-md border-x border-white animate-pulse opacity-90"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic "¡ZAS!" Boom Cloud -->
+          <div id="sim-zas" class="absolute left-[38%] bottom-[12%] opacity-0 scale-50 transition-all duration-300 pointer-events-none z-20 bg-salud-heart text-white font-black px-6 py-2 rounded-full comic-font text-xl md:text-2xl border-4 border-white shadow-2xl rotate-12">
+            ¡ZAS!
+          </div>
+
+        </div>
+
+        <!-- Controls Console Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <button onclick="runAttempt('obras')" class="sim-control-btn bg-slate-50 hover:bg-salud-main/5 text-slate-700 hover:text-salud-main p-3.5 rounded-2xl border border-slate-200 transition flex flex-col items-center justify-center text-center gap-2 group shadow-sm">
+            <span class="p-2 bg-white text-slate-500 rounded-xl text-sm group-hover:text-salud-main group-hover:scale-110 transition shadow-sm border border-slate-100"><i class="fa-solid fa-person-running"></i></span>
+            <span class="text-[11px] font-bold">Buenas Obras</span>
+          </button>
+          
+          <button onclick="runAttempt('moral')" class="sim-control-btn bg-slate-50 hover:bg-salud-main/5 text-slate-700 hover:text-salud-main p-3.5 rounded-2xl border border-slate-200 transition flex flex-col items-center justify-center text-center gap-2 group shadow-sm">
+            <span class="p-2 bg-white text-slate-500 rounded-xl text-sm group-hover:text-salud-main group-hover:scale-110 transition shadow-sm border border-slate-100"><i class="fa-solid fa-scale-balanced"></i></span>
+            <span class="text-[11px] font-bold">Moralidad</span>
+          </button>
+          
+          <button onclick="runAttempt('educacion')" class="sim-control-btn bg-slate-50 hover:bg-salud-main/5 text-slate-700 hover:text-salud-main p-3.5 rounded-2xl border border-slate-200 transition flex flex-col items-center justify-center text-center gap-2 group shadow-sm">
+            <span class="p-2 bg-white text-slate-500 rounded-xl text-sm group-hover:text-salud-main group-hover:scale-110 transition shadow-sm border border-slate-100"><i class="fa-solid fa-graduation-cap"></i></span>
+            <span class="text-[11px] font-bold">Educación</span>
+          </button>
+          
+          <button onclick="runAttempt('religion')" class="sim-control-btn bg-slate-50 hover:bg-salud-main/5 text-slate-700 hover:text-salud-main p-3.5 rounded-2xl border border-slate-200 transition flex flex-col items-center justify-center text-center gap-2 group shadow-sm">
+            <span class="p-2 bg-white text-slate-500 rounded-xl text-sm group-hover:text-salud-main group-hover:scale-110 transition shadow-sm border border-slate-100"><i class="fa-solid fa-church"></i></span>
+            <span class="text-[11px] font-bold">Religión</span>
+          </button>
+
+          <!-- Jesus Cross Button (Corporativo) -->
+          <button onclick="runJesusCross()" class="sim-control-btn col-span-2 md:col-span-1 bg-salud-main hover:bg-salud-main/90 text-white p-3.5 rounded-2xl transition flex flex-col items-center justify-center text-center gap-2 shadow-lg shadow-salud-main/20 group">
+            <span class="p-2 bg-white text-salud-heart rounded-xl text-sm group-hover:rotate-12 transition shadow-inner"><i class="fa-solid fa-cross"></i></span>
+            <span class="text-[11px] font-extrabold comic-font">JESUCRISTO</span>
+          </button>
+        </div>
+
+        <!-- Live Feedback Verse Box -->
+        <div id="sim-feedback-box" class="mt-8 bg-slate-50 border border-slate-200 rounded-2xl p-5 min-h-[96px] flex items-center justify-center transition-all duration-300">
+          <div id="sim-feedback-inner" class="text-center">
+            <p class="text-slate-500 text-xs sm:text-sm font-medium">Elige uno de los cinco caminos superiores para ver los resultados bíblicos en la pantalla física del simulador.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Spiritual Commitment Room (Sección 3) -->
+    <section id="decision" class="py-16 bg-white border-t border-slate-200 scroll-mt-20">
+      <div class="max-w-4xl mx-auto px-4">
+        
+        <div class="bg-salud-main/5 border border-salud-light/20 rounded-3xl p-6 md:p-12 shadow-xl relative overflow-hidden">
+          <!-- Decoración Fondo -->
+          <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-salud-light/20 blur-[80px] rounded-full pointer-events-none"></div>
+          <div class="absolute -top-16 -left-16 w-64 h-64 bg-salud-heart/5 blur-[80px] rounded-full pointer-events-none"></div>
+
+          <!-- Grid of content split -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center relative z-10">
+            
+            <!-- Left Panel 3D Character Praying -->
+            <div class="md:col-span-5 flex flex-col items-center">
+              <div class="relative w-full max-w-[280px] aspect-[3/4] rounded-2xl overflow-hidden border-4 border-white bg-white shadow-xl ring-1 ring-slate-200">
+                <img src="https://i.postimg.cc/505VpLYk/1781544802723.png" onerror="this.src='https://placehold.co/340x450/e2e8f0/475569?text=Oración'" alt="Oración Final de Decisión" class="w-full h-full object-cover">
+                <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm p-2.5 rounded-xl text-center shadow-sm">
+                  <span class="text-[10px] text-salud-main font-black tracking-widest uppercase"><i class="fa-solid fa-heart text-salud-heart mr-1"></i> Paso de Fe</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel Form & Commitment -->
+            <div class="md:col-span-7">
+              <div class="mb-6">
+                <span class="text-xs font-black text-salud-light tracking-wider uppercase bg-white px-2 py-1 rounded shadow-sm border border-slate-100">El Puente de la Gracia</span>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-slate-800 mt-3 comic-font">Mi Oración de Decisión</h3>
+                <p class="text-slate-600 text-sm mt-3 leading-relaxed font-medium">
+                  ¿Estás listo para dejar atrás tus propios esfuerzos imperfectos de saltar y confiar completamente en la obra consumada de Cristo? Puedes hacer esta declaración de fe hoy.
+                </p>
+              </div>
+
+              <!-- Prayer Box Panel -->
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 mb-6 relative shadow-sm">
+                <span class="absolute -top-3 left-6 px-3 py-0.5 bg-salud-main text-[10px] font-bold text-white rounded-full shadow-sm uppercase tracking-wider">La Oración</span>
+                <p class="text-slate-700 text-sm italic leading-relaxed pt-1 font-medium">
+                  "Amado Señor, abandono mi propia manera de intentar ganar mi camino hacia ti, y ahora pongo mi confianza en tu Hijo, Jesús, quien murió por mí y resucitó de la tumba. ¡Amén!"
+                </p>
+              </div>
+
+              <!-- Commitment Input -->
+              <div class="space-y-5">
+                <div>
+                  <label for="user-name" class="block text-salud-main text-[11px] font-bold uppercase tracking-wider mb-2">Tu Nombre Completo:</label>
+                  <input type="text" id="user-name" placeholder="Escribe tu nombre para tu certificado..." class="w-full bg-white border border-slate-200 rounded-xl p-3.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-salud-main focus:ring-1 focus:ring-salud-main transition shadow-sm">
+                </div>
+                
+                <div>
+                  <label for="commitment-notes" class="block text-salud-main text-[11px] font-bold uppercase tracking-wider mb-2">Reflexión u oración personal (opcional):</label>
+                  <textarea id="commitment-notes" rows="3" placeholder="Escribe aquí tu pensamiento o la fecha de hoy..." class="w-full bg-white border border-slate-200 rounded-xl p-3.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-salud-main focus:ring-1 focus:ring-salud-main transition shadow-sm"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <button onclick="saveAndGenerateCard()" class="bg-salud-main hover:bg-salud-main/90 text-white font-bold px-6 py-3.5 rounded-xl transition text-xs flex items-center gap-2 shadow-lg shadow-salud-main/20">
+                    <i class="fa-solid fa-address-card"></i> Generar Tarjeta
+                  </button>
+                  <button onclick="resetCommitment()" class="text-slate-400 hover:text-salud-heart text-xs font-bold transition flex items-center gap-1">
+                    <i class="fa-solid fa-trash-can"></i> Limpiar
+                  </button>
+                </div>
+
+                <!-- Generated Downloadable Certificate Card -->
+                <div id="certificate-card" class="hidden bg-white border-2 border-salud-light p-6 rounded-2xl mt-6 relative overflow-hidden transition-all duration-300 shadow-xl">
+                  <div class="absolute -top-12 -right-12 w-32 h-32 bg-salud-main/5 rounded-full blur-xl"></div>
+                  <!-- Mini logo on cert -->
+                  <div class="absolute bottom-4 right-4 opacity-10">
+                     <img src="HORIZONTAL COLOR_3.png" onerror="this.style.display='none'" class="h-6 object-contain grayscale">
+                  </div>
+                  <div class="flex items-start justify-between relative z-10">
+                    <div>
+                      <h4 class="font-black text-salud-main text-xs tracking-widest uppercase comic-font">Certificado de Fe</h4>
+                      <p class="text-slate-800 text-lg font-extrabold mt-1" id="cert-name">[Nombre]</p>
+                      <p class="text-slate-600 text-[11px] mt-2 leading-relaxed font-medium max-w-[85%]" id="cert-text">
+                        He tomado la decisión el día de hoy de no confiar en mis propios méritos, sino de cruzar el abismo únicamente mediante el puente de Jesucristo.
+                      </p>
+                      <p class="text-slate-400 text-[10px] mt-4 font-bold uppercase tracking-wider" id="cert-date">Fecha: --/--/----</p>
+                    </div>
+                    <div class="text-4xl text-salud-light"><i class="fa-solid fa-certificate"></i></div>
+                  </div>
+                  <!-- Download Action Button -->
+                  <div class="mt-6 flex gap-3 relative z-10">
+                    <button onclick="downloadAsText()" class="bg-slate-50 text-slate-600 hover:text-salud-main hover:bg-white hover:border-salud-main px-4 py-2 rounded-lg text-[11px] font-bold border border-slate-200 flex items-center gap-2 transition-all shadow-sm">
+                      <i class="fa-solid fa-download"></i> Guardar Archivo
+                    </button>
+                    <button onclick="window.print()" class="bg-slate-50 text-slate-600 hover:text-salud-main hover:bg-white hover:border-salud-main px-4 py-2 rounded-lg text-[11px] font-bold border border-slate-200 flex items-center gap-2 transition-all shadow-sm">
+                      <i class="fa-solid fa-print"></i> Imprimir
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Image Zoom Modal -->
+  <div id="zoom-modal" class="hidden fixed inset-0 bg-slate-900/95 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="relative max-w-lg w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+      <button onclick="closeZoomModal()" class="absolute top-4 right-4 bg-slate-100 text-slate-500 hover:text-salud-heart hover:bg-red-50 w-10 h-10 rounded-full border border-slate-200 transition-all z-10 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="p-6">
+        <img id="modal-zoom-img" src="" onerror="this.src='https://placehold.co/600x800/e2e8f0/475569?text=Ilustración'" alt="Folleto Zoom" class="w-full h-auto rounded-xl max-h-[75vh] object-contain mx-auto shadow-md">
+        <p class="text-center text-sm text-salud-main mt-4 font-bold tracking-wide" id="modal-zoom-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-12 text-center text-slate-500 text-xs">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-left flex flex-col items-start">
+        <img src="https://i.postimg.cc/63mB8RSG/HORIZONTAL-COLOR.png" onerror="this.src='https://placehold.co/150x40/ffffff/007991?text=SALUD+HOY'" alt="Logo Footer" class="h-8 object-contain mb-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
+        <p class="font-bold text-slate-700 text-sm tracking-wide">EL CRUCE DEL CAÑÓN</p>
+        <p class="mt-1 font-medium">Inspirado en el folleto evangelístico original de Ron Wheeler.</p>
+      </div>
+      <div class="flex flex-wrap gap-5 text-salud-main font-bold">
+        <a href="#galeria" class="hover:text-salud-light transition">Galería</a>
+        <a href="#folleto" class="hover:text-salud-light transition">El Lector</a>
+        <a href="#simulador" class="hover:text-salud-light transition">El Simulador</a>
+        <a href="#decision" class="hover:text-salud-heart transition">Mi Decisión</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity and Logic JavaScript -->
+  <script>
+    // Slider Database mapped directly to the user's uploaded Pixar images
+    const slides = [
+      {
+        image: "https://i.postimg.cc/d1RYnrk4/1781544717633.png",
+        title: "El Cruce del Cañón",
+        subtitle: "PORTADA",
+        verse: "",
+        desc: "¿Cómo lograremos cruzar? Nos encontramos ante un abismo insalvable que nos separa del Paraíso de Dios. Todos queremos llegar allí, pero nuestras fuerzas físicas y humanas no bastan para cruzar un abismo infinito."
+      },
+      {
+        image: "https://i.postimg.cc/MT0StVMm/1781544732102.png",
+        title: "Las Buenas Obras no son Suficientes",
+        subtitle: "EL INTENTO DEL ESFUERZO PROPIO",
+        verse: "\"Por cuanto todos pecaron y no alcanzan la gloria de Dios\" (Romanos 3:23).",
+        desc: "Muchos piensan: 'Yo puedo saltar hasta el otro lado. He trabajado mucho por todo lo que tengo, yo lo merezco'. Sin embargo, al saltar con nuestras buenas obras, caemos inevitablemente al abismo."
+      },
+      {
+        image: "https://i.postimg.cc/505VpLYp/1781544748291.png",
+        title: "La Moralidad y la Educación",
+        subtitle: "LA PSICOLOGÍA Y EL BUEN COMPORTAMIENTO",
+        verse: "\"Hay camino que al hombre le parece derecho, y al final, es camino de muerte\" (Proverbios 14:12).",
+        desc: "Intentamos con la moralidad: 'He vivido una vida muy moral, ayudo a los demás'. Intentamos con la educación: 'Tengo buena educación, encontré respuestas'. Pero la palabra nos enseña que nada de esto cubre el abismo del pecado. ¡ZAS! Volvemos a caer."
+      },
+      {
+        image: "https://i.postimg.cc/zBwrpKbj/1781544764130.png",
+        title: "La Religión no es Suficiente",
+        subtitle: "RITOS Y TRADICIONES HUMANAS",
+        verse: "\"Porque también Cristo murió por los pecados una sola vez, el justo por los injustos, para llevarnos a Dios\" (1 Pedro 3:18).",
+        desc: "Muchos tratan de cruzar argumentando: 'He dedicado mi vida a mi religión'. Pero la religión externa no puede salvarnos. Al final, el hombre se da cuenta de su incapacidad y que necesita ayuda del otro lado. ¡Y Dios preparó un camino!"
+      },
+      {
+        image: "https://i.postimg.cc/26dDThb9/1781544785748.png",
+        title: "Jesucristo: El Puente Perfecto",
+        subtitle: "¿EN CUÁL LADO DEL PUENTE ESTÁS?",
+        verse: "\"Pero a todos los que lo recibieron, les dio el derecho de llegar a ser hijos de Dios, es decir, a los que creen en su nombre\" (Juan 1:12).",
+        desc: "Dios proveyó la única solución perfecta. Su Hijo Jesucristo se tendió a sí mismo sobre el abismo. Sin embargo, no basta con saber que el puente existe; tenemos que caminar sobre él depositando nuestra fe en Él."
+      },
+      {
+        image: "https://i.postimg.cc/505VpLYk/1781544802723.png",
+        title: "Mi Oración de Decisión",
+        subtitle: "UN ENCUENTRO PERSONAL CON DIOS",
+        verse: "\"Amado Señor, abandono mi propia manera de intentar ganar mi camino hacia ti, y ahora pongo mi confianza en tu Hijo, Jesús... ¡Amén!\"",
+        desc: "Si estás listo para cruzar el puente de Jesús hoy, puedes hacer esta declaración de todo corazón. Pone tu fe en Aquel que murió por ti y resucitó de la tumba para darte vida eterna."
+      }
+    ];
+
+    let currentSlideIndex = 0;
+    let isMuted = false;
+    let audioContext = null;
+
+    // Initialize slide on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      buildDots();
+      updateSlideDisplay();
+      
+      // Setup Keyboard Navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          prevSlide();
+        } else if (e.key === 'ArrowRight') {
+          nextSlide();
+        }
+      });
+    });
+
+    // Bulid Slide Dots
+    function buildDots() {
+      const dotsContainer = document.getElementById('dots-container');
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${index === 0 ? 'bg-salud-main w-5' : 'bg-slate-300'}`;
+        dot.onclick = () => {
+          currentSlideIndex = index;
+          updateSlideDisplay();
+        };
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    // Dynamic direct selection from the grid gallery
+    function selectSlide(index) {
+      currentSlideIndex = index;
+      updateSlideDisplay();
+      document.getElementById('folleto').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      playSynthBeep(440, 0.1, 'sine');
+    }
+
+    // Update Book Slide view
+    function updateSlideDisplay() {
+      const slide = slides[currentSlideIndex];
+      document.getElementById('book-img').src = slide.image;
+      document.getElementById('book-title').textContent = slide.title;
+      document.getElementById('book-subtitle').textContent = slide.subtitle;
+      document.getElementById('book-desc').textContent = slide.desc;
+      document.getElementById('page-num-badge').textContent = currentSlideIndex + 1;
+
+      // Update Dots indicators
+      const dots = document.getElementById('dots-container').children;
+      Array.from(dots).forEach((dot, index) => {
+        if (index === currentSlideIndex) {
+          dot.className = 'w-2 h-2 rounded-full bg-salud-main w-5 transition-all duration-300 shadow-sm';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-slate-300 transition-all duration-300 hover:bg-salud-light';
+        }
+      });
+
+      // Update Bible Verse Block visibility
+      const verseBox = document.getElementById('verse-card-container');
+      if (slide.verse) {
+        verseBox.classList.remove('hidden');
+        document.getElementById('book-verse').textContent = slide.verse;
+      } else {
+        verseBox.classList.add('hidden');
+      }
+    }
+
+    function nextSlide() {
+      currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+      updateSlideDisplay();
+      playSynthBeep(330, 0.08, 'sine');
+    }
+
+    function prevSlide() {
+      currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+      updateSlideDisplay();
+      playSynthBeep(261, 0.08, 'sine');
+    }
+
+    // Zoom modal handler
+    function openZoomModal() {
+      const modal = document.getElementById('zoom-modal');
+      const img = document.getElementById('modal-zoom-img');
+      const caption = document.getElementById('modal-zoom-caption');
+      
+      img.src = slides[currentSlideIndex].image;
+      caption.textContent = `${slides[currentSlideIndex].title} - Página ${currentSlideIndex + 1}`;
+      
+      modal.classList.remove('hidden');
+    }
+
+    function closeZoomModal() {
+      document.getElementById('zoom-modal').classList.add('hidden');
+    }
+
+    // Synthesized sound framework with Web Audio API
+    function initAudio() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    // Audio effects mute control
+    function toggleMute() {
+      isMuted = !isMuted;
+      const icon = document.getElementById('mute-sim-icon');
+      const text = document.getElementById('mute-sim-text');
+      if (isMuted) {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+        text.textContent = 'Efectos: No';
+      } else {
+        icon.className = 'fa-solid fa-volume-high text-salud-main';
+        text.textContent = 'Efectos: Sí';
+      }
+    }
+
+    function playSynthBeep(frequency, duration, type = 'sine', slideTo = null) {
+      if (isMuted) return;
+      initAudio();
+      if (!audioContext) return;
+
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(frequency, audioContext.currentTime);
+      
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, audioContext.currentTime + duration);
+      }
+
+      gain.gain.setValueAtTime(0.12, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+
+      osc.start();
+      osc.stop(audioContext.currentTime + duration);
+    }
+
+    // Play a lovely major triad when the Savior bridge is enabled
+    function playCelestialArpeggio() {
+      if (isMuted) return;
+      initAudio();
+      if (!audioContext) return;
+
+      const freqs = [261.63, 329.63, 392.00, 523.25, 659.25]; // C4 - E4 - G4 - C5 - E5
+      freqs.forEach((freq, index) => {
+        setTimeout(() => {
+          playSynthBeep(freq, 0.8, 'triangle');
+        }, index * 100);
+      });
+    }
+
+    // Text-To-Speech Narration Handler
+    function readAloud() {
+      window.speechSynthesis.cancel(); // Stop ongoing voice first
+      const slide = slides[currentSlideIndex];
+      let fullText = `${slide.title}. ${slide.desc}`;
+      if (slide.verse) {
+        fullText += ` Como dice en la palabra: ${slide.verse}`;
+      }
+      const utterance = new SpeechSynthesisUtterance(fullText);
+      utterance.lang = 'es-ES';
+      utterance.rate = 1.0;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopReading() {
+      window.speechSynthesis.cancel();
+    }
+
+    // Simulator physics engine simulation
+    const runner = document.getElementById('sim-runner');
+    const zasCloud = document.getElementById('sim-zas');
+    const simBridge = document.getElementById('sim-bridge');
+    const feedbackBox = document.getElementById('sim-feedback-box');
+    const feedbackInner = document.getElementById('sim-feedback-inner');
+
+    const simResults = {
+      obras: {
+        title: "Las Buenas Obras - Esfuerzo Humano",
+        verse: "\"Por cuanto todos pecaron y no alcanzan la gloria de Dios\" (Romanos 3:23).",
+        text: "Intentas saltar confiando en tus buenas acciones, pero tu mejor salto no alcanza ni un pequeño porcentaje de la distancia infinita. Caen de cabeza al cañón de manera estrepitosa.",
+        color: "border-red-200 bg-red-50 text-red-800",
+        titleColor: "text-red-700"
+      },
+      moral: {
+        title: "La Moralidad - Un camino respetable",
+        verse: "\"Hay camino que al hombre le parece derecho, y al final, es camino de muerte\" (Proverbios 14:12).",
+        text: "Crees que portándote bien llegarás a Dios. Corres hacia el borde con impulso moral, pero la caída es igualmente profunda debido a la imperfección inherente al pecado.",
+        color: "border-red-200 bg-red-50 text-red-800",
+        titleColor: "text-red-700"
+      },
+      educacion: {
+        title: "La Educación e Intelecto",
+        verse: "\"La sabiduría de este mundo es insensatez ante Dios\" (1 Corintios 3:19).",
+        text: "Confiando en tu título, ciencia y respuestas existenciales. Corres con elegancia académica, pero la gravedad de la separación espiritual te lleva derecho al fondo.",
+        color: "border-red-200 bg-red-50 text-red-800",
+        titleColor: "text-red-700"
+      },
+      religion: {
+        title: "La Religión - Tradición y Ceremonia",
+        verse: "\"No todo el que me dice: Señor, Señor, entrará en el reino\" (Mateo 7:21).",
+        text: "Intentas ganar el favor de Dios repitiendo ritos vacíos. Aunque te esfuerzas con devoción al saltar, la fuerza no es suficiente para cruzar. El resultado es el abismo.",
+        color: "border-red-200 bg-red-50 text-red-800",
+        titleColor: "text-red-700"
+      },
+      jesus: {
+        title: "Jesucristo: El Camino Perfecto",
+        verse: "\"Yo soy el camino, la verdad y la vida; nadie viene al Padre sino por mí\" (Juan 14:6).",
+        text: "¡ALELUYA! Al confiar en Jesús, se despliega el puente de la cruz. El personaje camina con total seguridad y paz directamente hacia el Paraíso eterno de Dios.",
+        color: "border-salud-light bg-salud-main/5 text-salud-main",
+        titleColor: "text-salud-main"
+      }
+    };
+
+    function resetSimulator() {
+      runner.style.transition = 'none';
+      runner.style.transform = 'translate(0px, 0px)';
+      zasCloud.style.opacity = '0';
+      zasCloud.style.transform = 'scale(0.5)';
+      simBridge.style.transform = 'scaleX(0)';
+      simBridge.style.opacity = '0';
+    }
+
+    function runAttempt(type) {
+      resetSimulator();
+      void runner.offsetWidth; // Force repaint
+      const frame = document.getElementById('simulator-frame');
+      const w = frame.clientWidth;
+
+      // Start jump sequence
+      playSynthBeep(340, 0.3, 'sine', 650); // Leap frequency raise
+
+      runner.style.transition = 'transform 1.0s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+      const jumpX = w * 0.22;
+      runner.style.transform = `translateX(${jumpX}px) translateY(-70px)`;
+
+      setTimeout(() => {
+        // Fall sequence downward exactly into the canyon center
+        playSynthBeep(550, 0.7, 'sine', 110); // Plunge frequency slide
+        runner.style.transition = 'transform 0.7s cubic-bezier(0.55, 0.085, 0.68, 0.53)';
+        const fallX = w * 0.29;
+        runner.style.transform = `translateX(${fallX}px) translateY(180px)`;
+      }, 900);
+
+      setTimeout(() => {
+        // ZAS Crash clouds
+        playSynthBeep(110, 0.4, 'sawtooth'); // Hit crash
+        zasCloud.style.opacity = '1';
+        zasCloud.style.transform = 'scale(1.1) rotate(12deg)';
+
+        // Display outcome message
+        const result = simResults[type];
+        feedbackBox.className = `mt-8 border rounded-2xl p-5 min-h-[96px] flex items-center justify-center transition-all duration-300 shadow-inner ${result.color}`;
+        feedbackInner.innerHTML = `
+          <h4 class="font-black text-xs uppercase tracking-wider mb-1 ${result.titleColor}">${result.title}</h4>
+          <p class="text-slate-800 text-sm italic font-bold mb-2">${result.verse}</p>
+          <p class="text-slate-700 text-xs leading-relaxed font-medium">${result.text}</p>
+        `;
+      }, 1500);
+    }
+
+    function runJesusCross() {
+      resetSimulator();
+      void runner.offsetWidth;
+
+      // Reveal Bridge with celestial melody and left-to-right building effect
+      playCelestialArpeggio();
+      const frame = document.getElementById('simulator-frame');
+      const w = frame.clientWidth;
+
+      // Extend the bridge smoothly
+      simBridge.style.transform = 'scaleX(1)';
+      simBridge.style.opacity = '1';
+
+      // Walk quietly across the cross after bridge finishes forming (1000ms transition)
+      setTimeout(() => {
+        runner.style.transition = 'transform 3.0s cubic-bezier(0.4, 0, 0.2, 1)';
+        const walkDistance = w * 0.62;
+        runner.style.transform = `translateX(${walkDistance}px) translateY(0px)`;
+      }, 1100);
+
+      setTimeout(() => {
+        // Safe arrival chimes
+        playSynthBeep(523.25, 0.15, 'sine');
+        setTimeout(() => playSynthBeep(659.25, 0.25, 'sine'), 120);
+
+        const result = simResults['jesus'];
+        feedbackBox.className = `mt-8 border rounded-2xl p-5 min-h-[96px] flex items-center justify-center transition-all duration-300 shadow-inner ${result.color}`;
+        feedbackInner.innerHTML = `
+          <h4 class="font-black text-xs uppercase tracking-wider mb-1 ${result.titleColor}">${result.title}</h4>
+          <p class="text-slate-800 text-sm italic font-bold mb-2">${result.verse}</p>
+          <p class="text-slate-700 text-xs leading-relaxed font-medium">${result.text}</p>
+        `;
+      }, 4200);
+    }
+
+    // Commitment Card Feature
+    function saveAndGenerateCard() {
+      const name = document.getElementById('user-name').value.trim();
+      const notes = document.getElementById('commitment-notes').value.trim();
+
+      if (!name) {
+        document.getElementById('user-name').focus();
+        document.getElementById('user-name').classList.add('border-salud-heart');
+        setTimeout(() => {
+          document.getElementById('user-name').classList.remove('border-salud-heart');
+        }, 1500);
+        return;
+      }
+
+      const today = new Date();
+      const formattedDate = `${today.getDate().toString().padStart(2, '0')}/${(today.getMonth() + 1).toString().padStart(2, '0')}/${today.getFullYear()}`;
+
+      document.getElementById('cert-name').textContent = name;
+      document.getElementById('cert-date').textContent = `Fecha de Decisión: ${formattedDate}`;
+      
+      if (notes) {
+        document.getElementById('cert-text').innerHTML = `
+          He tomado la decisión el día de hoy de no confiar en mis propios méritos, sino de cruzar el abismo únicamente mediante el puente de Jesucristo.<br>
+          <span class="text-salud-main font-bold block mt-2">Nota personal: "${notes}"</span>
+        `;
+      } else {
+        document.getElementById('cert-text').textContent = "He tomado la decisión el día de hoy de no confiar en mis propios méritos, sino de cruzar el abismo únicamente mediante el puente de Jesucristo.";
+      }
+
+      const card = document.getElementById('certificate-card');
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      playSynthBeep(440, 0.2, 'triangle');
+    }
+
+    function resetCommitment() {
+      document.getElementById('user-name').value = '';
+      document.getElementById('commitment-notes').value = '';
+      document.getElementById('certificate-card').classList.add('hidden');
+    }
+
+    function downloadAsText() {
+      const name = document.getElementById('cert-name').textContent;
+      const date = document.getElementById('cert-date').textContent;
+      const textContent = `=======================================\n       TARJETA DE DECISIÓN DE FE       \n      FUNDACIÓN SOCIAL SALUD HOY       \n=======================================\n\nTitular: ${name}\n\n${date}\n\nDeclaración:\n"He tomado la decisión el día de hoy de no confiar en mis propios méritos, sino de cruzar el abismo únicamente mediante el puente de Jesucristo. Reconozco que mis obras, moralidad y religión no me salvan; solo la obra perfecta de Jesús en la cruz."\n\n=======================================`;
+      
+      const element = document.createElement('a');
+      element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(textContent));
+      element.setAttribute('download', `Decision_Fe_${name.replace(/\s+/g, '_')}.txt`);
+      element.style.display = 'none';
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    }
+  </script>
+</body>
+</html>
